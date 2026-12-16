@@ -1,0 +1,516 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="theme-color" content="#570914">
+<title>YAMATO METROSHOP</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+ background:radial-gradient(ellipse at top,#941527 0%,#520914 50%,#21040a 100%);
+ color:#fff;
+ font-family:Arial,sans-serif;
+ min-height:100vh;
+ overflow-x:hidden;
+}
+
+#snow{
+ position:fixed;
+ inset:0;
+ width:100%;
+ height:100%;
+ pointer-events:none;
+ z-index:20;
+}
+
+.app{
+ max-width:480px;
+ margin:auto;
+ padding:20px 16px 35px;
+ position:relative;
+ z-index:2;
+}
+
+.header{
+ text-align:center;
+ padding:20px 0 10px;
+}
+
+.logo{
+ font-size:34px;
+ font-weight:1000;
+ letter-spacing:3px;
+ text-shadow:0 0 15px #ffcf69,0 0 30px #ff263e;
+}
+
+.subtitle{
+ font-size:16px;
+ font-weight:900;
+ letter-spacing:3px;
+ margin-top:5px;
+}
+
+.edition{
+ color:#ffda8b;
+ font-size:11px;
+ letter-spacing:5px;
+ margin-top:12px;
+}
+
+.garland{
+ height:5px;
+ border-radius:50%;
+ background:repeating-linear-gradient(
+  90deg,#ffdf71 0 5px,transparent 5px 17px
+ );
+ box-shadow:0 0 15px #ffd45b;
+ animation:blink 1s infinite alternate;
+}
+
+@keyframes blink{
+ to{opacity:.3}
+}
+
+.tree{
+ text-align:center;
+ font-size:88px;
+ margin:14px auto 0;
+ animation:treeglow 2s infinite alternate;
+}
+
+@keyframes treeglow{
+ from{filter:drop-shadow(0 0 8px #ffc44e)}
+ to{filter:drop-shadow(0 0 25px #ffe7a0)}
+}
+
+.welcome{
+ text-align:center;
+ color:#f8e6d5;
+ line-height:1.7;
+ margin:15px 0 25px;
+ font-size:14px;
+}
+
+.welcome h2{
+ color:#ffdf91;
+ margin-bottom:8px;
+}
+
+.section-title{
+ text-align:center;
+ font-size:19px;
+ font-weight:900;
+ margin:25px 0 16px;
+ color:#ffdf91;
+ letter-spacing:1px;
+}
+
+.card{
+ background:linear-gradient(145deg,#a51b30,#480711);
+ border:1px solid rgba(255,215,120,.7);
+ border-radius:20px;
+ padding:20px;
+ margin:17px 0;
+ box-shadow:0 8px 25px #160006,0 0 15px #b51a2a55;
+ position:relative;
+ overflow:hidden;
+}
+
+.card:after{
+ content:"";
+ position:absolute;
+ top:0;left:-100%;
+ width:50%;height:100%;
+ background:linear-gradient(90deg,transparent,#ffffff12,transparent);
+ animation:shine 5s infinite;
+ pointer-events:none;
+}
+
+@keyframes shine{
+ 50%{left:130%}
+}
+
+.icon{
+ font-size:43px;
+ text-align:center;
+ margin-bottom:12px;
+}
+
+.card h2{
+ text-align:center;
+ font-size:18px;
+ line-height:1.4;
+}
+
+.price{
+ text-align:center;
+ color:#ffdf83;
+ font-weight:1000;
+ font-size:26px;
+ margin:14px 0;
+}
+
+.description{
+ text-align:center;
+ color:#f4dfe0;
+ font-size:13px;
+ line-height:1.7;
+}
+
+.buy{
+ display:block;
+ width:100%;
+ border:0;
+ border-radius:12px;
+ padding:16px;
+ margin-top:19px;
+ background:linear-gradient(90deg,#ffdc83,#eaa333);
+ color:#570710;
+ font-weight:1000;
+ font-size:14px;
+ letter-spacing:1px;
+ box-shadow:0 0 17px #ffc65b66;
+ cursor:pointer;
+}
+
+.buy:active{transform:scale(.97)}
+
+/* QKRAPED PREMIUM AD */
+
+.promo{
+ margin:30px 0 20px;
+ padding:22px;
+ border:1px solid #9c7547;
+ border-radius:20px;
+ background:linear-gradient(145deg,#300c13,#16090d);
+ box-shadow:0 8px 30px #0008;
+ position:relative;
+ overflow:hidden;
+}
+
+.promo:before{
+ content:"";
+ position:absolute;
+ width:170px;
+ height:170px;
+ right:-80px;
+ top:-80px;
+ background:#d5a45b;
+ filter:blur(90px);
+ opacity:.17;
+ pointer-events:none;
+}
+
+.promo-top{
+ color:#c7a77b;
+ font-size:10px;
+ letter-spacing:3px;
+ font-weight:bold;
+}
+
+.promo-title{
+ font-size:25px;
+ line-height:1.4;
+ font-weight:900;
+ color:#f4e5cf;
+ margin:22px 0 4px;
+}
+
+.promo-title span{color:#d8ac6c}
+
+.promo-desc{
+ color:#cbbcb2;
+ font-size:13px;
+ line-height:1.8;
+ margin-top:14px;
+}
+
+.promo-line{
+ height:1px;
+ background:linear-gradient(90deg,#ad8650,transparent);
+ margin:20px 0;
+}
+
+.promo-bottom{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ color:#e7c58d;
+ font-size:14px;
+ font-weight:bold;
+}
+
+.promo-btn{
+ width:100%;
+ padding:15px;
+ margin-top:20px;
+ border-radius:11px;
+ border:1px solid #b58a50;
+ background:linear-gradient(100deg,#c59b5f,#e5c48d);
+ color:#27140d;
+ font-weight:900;
+ font-size:13px;
+ cursor:pointer;
+}
+
+.promo-btn:active{transform:scale(.97)}
+
+.about{
+ text-align:center;
+ margin-top:25px;
+ padding:20px;
+ border-radius:16px;
+ background:#ffffff0b;
+ border:1px solid #ffffff25;
+}
+
+.about h3{
+ color:#ffdc86;
+ margin-bottom:12px;
+}
+
+.about p{
+ font-size:13px;
+ color:#ead6d6;
+ line-height:1.8;
+}
+
+.footer{
+ text-align:center;
+ margin-top:25px;
+ color:#dcb9b9;
+ font-size:12px;
+ line-height:2;
+}
+
+.footer a{
+ color:#ffda80;
+ text-decoration:none;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="snow"></canvas>
+
+<div class="app">
+
+<header class="header">
+ <div class="logo">🎄 YAMATO</div>
+ <div class="subtitle">METROSHOP</div>
+ <div class="edition">❄ WINTER EDITION ❄</div>
+</header>
+
+<div class="garland"></div>
+
+<div class="tree">🎄</div>
+
+<div class="welcome">
+ <h2>Добро пожаловать!</h2>
+ Твой зимний METROSHOP в PUBG MOBILE.<br>
+ Выбирай услугу и нажимай кнопку покупки! 🎁
+</div>
+
+<div class="section-title">🎁 НАШИ ПРЕДЛОЖЕНИЯ</div>
+
+<!-- СОТРУДНИЧЕСТВО -->
+
+<div class="card">
+ <div class="icon">🤝</div>
+ <h2>СОТРУДНИЧЕСТВО / КОЛЛАБА</h2>
+ <div class="price">ОТ 300 ₽</div>
+ <div class="description">
+ Хочешь сотрудничать с YAMATO METROSHOP?
+ Мы открыты к интересным предложениям,
+ коллаборациям и взаимному продвижению!
+ </div>
+ <button class="buy" onclick="buy('collab')">
+ 🎁 ОБСУДИТЬ СОТРУДНИЧЕСТВО
+ </button>
+</div>
+
+<!-- УПРАВЛЕНИЕ -->
+
+<div class="card">
+ <div class="icon">🎮</div>
+ <h2>УПРАВЛЕНИЕ И ЧУВСТВИТЕЛЬНОСТЬ</h2>
+ <div class="price">299 ₽</div>
+ <div class="description">
+ Настройки управления и чувствительности
+ для PUBG MOBILE.
+ Подробности и покупка у администратора.
+ </div>
+ <button class="buy" onclick="buy('settings')">
+ 🛒 КУПИТЬ ЗА 299 ₽
+ </button>
+</div>
+
+<!-- РЕКЛАМА QKRAPED -->
+
+<div class="promo">
+
+ <div class="promo-top">
+ ✦ DEVELOPMENT STUDIO
+ </div>
+
+ <div class="promo-title">
+ ТВОЯ ИДЕЯ.<br>
+ <span>ТВОЙ TELEGRAM.</span>
+ </div>
+
+ <div class="promo-desc">
+ Боты и Mini Apps с индивидуальным дизайном,
+ современными возможностями и вниманием
+ к каждой детали.
+ </div>
+
+ <div class="promo-line"></div>
+
+ <div class="promo-bottom">
+ <span>Разработка — @qkraped</span>
+ <span>↗</span>
+ </div>
+
+ <button class="promo-btn" onclick="openCreator()">
+ ОБСУДИТЬ СВОЙ ПРОЕКТ
+ </button>
+
+</div>
+
+<!-- О МАГАЗИНЕ -->
+
+<div class="about">
+ <h3>👑 О YAMATO METROSHOP</h3>
+ <p>
+ Добро пожаловать в YAMATO METROSHOP!
+ Выбирай интересующие услуги и связывайся
+ с администратором для обсуждения покупки.
+ <br><br>
+ Спасибо, что выбираешь нас! ❤️
+ </p>
+</div>
+
+<div class="footer">
+ 🎄 YAMATO METROSHOP — WINTER EDITION ❄️
+ <br>
+ Создатель Mini App:
+ <a href="https://t.me/qkraped" target="_blank">@qkraped</a>
+ <br>
+ Администратор:
+ <a href="https://t.me/JJ087" target="_blank">@JJ087</a>
+ <br><br>
+ © YAMATO METROSHOP
+</div>
+
+</div>
+
+<script>
+const tg=window.Telegram?.WebApp;
+
+if(tg){
+ tg.ready();
+ tg.expand();
+}
+
+// ПОКУПКИ
+
+function buy(type){
+
+ let message="";
+
+ if(type==="collab"){
+  message="Здравствуйте! Хочу обсудить сотрудничество с YAMATO METROSHOP.";
+ }else{
+  message="Здравствуйте! Хочу приобрести услугу «Управление и Чувствительность» за 299 ₽.";
+ }
+
+ const url="https://t.me/JJ087?text="+encodeURIComponent(message);
+
+ if(tg && tg.openTelegramLink){
+  tg.openTelegramLink(url);
+ }else{
+  window.open(url,"_blank");
+ }
+}
+
+// РЕКЛАМА СОЗДАТЕЛЯ
+
+function openCreator(){
+ const url="https://t.me/qkraped";
+
+ if(tg && tg.openTelegramLink){
+  tg.openTelegramLink(url);
+ }else{
+  window.open(url,"_blank");
+ }
+}
+
+// АНИМИРОВАННЫЙ СНЕГ
+
+const canvas=document.getElementById("snow");
+const ctx=canvas.getContext("2d");
+
+let flakes=[];
+
+function resize(){
+
+ const dpr=window.devicePixelRatio||1;
+
+ canvas.width=window.innerWidth*dpr;
+ canvas.height=window.innerHeight*dpr;
+
+ ctx.setTransform(dpr,0,0,dpr,0,0);
+
+ flakes=Array.from({length:85},()=>({
+  x:Math.random()*window.innerWidth,
+  y:Math.random()*window.innerHeight,
+  r:Math.random()*3+1,
+  speed:Math.random()*1.5+.5,
+  drift:Math.random()*1-.5
+ }));
+}
+
+resize();
+window.addEventListener("resize",resize);
+
+function snow(){
+
+ ctx.clearRect(0,0,window.innerWidth,window.innerHeight);
+
+ ctx.fillStyle="rgba(255,255,255,.85)";
+ ctx.beginPath();
+
+ flakes.forEach(f=>{
+
+  ctx.moveTo(f.x,f.y);
+  ctx.arc(f.x,f.y,f.r,0,Math.PI*2);
+
+  f.y+=f.speed;
+  f.x+=f.drift;
+
+  if(f.y>window.innerHeight+5){
+   f.y=-5;
+   f.x=Math.random()*window.innerWidth;
+  }
+
+  if(f.x>window.innerWidth)f.x=0;
+  if(f.x<0)f.x=window.innerWidth;
+
+ });
+
+ ctx.fill();
+
+ requestAnimationFrame(snow);
+}
+
+snow();
+</script>
+
+</body>
+</html>
